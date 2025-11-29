@@ -1,5 +1,6 @@
 use tracing::subscriber::set_global_default;
-use tracing_subscriber::{layer::SubscriberExt, EnvFilter, Registry};
+use tracing_subscriber::{layer::SubscriberExt, EnvFilter};
+use tracing_subscriber::registry::Registry;
 use tracing_bunyan_formatter::{BunyanFormattingLayer, JsonStorageLayer};
 
 

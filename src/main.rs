@@ -3,7 +3,7 @@ use tsukuyomichan_rs::{confiiguration::get_configuration,
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     // テレメトリの初期化
-    let subscriber = get_subscriber("tsukuyomichan_tts".into(), "info".into());
+    let subscriber = get_subscriber("tsukuyomichan_tts".to_string(), "info".to_string());
     init_subscriber(subscriber);
 
     // 2. 設定読み込み
