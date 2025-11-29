@@ -1,6 +1,5 @@
 use tracing::subscriber::set_global_default;
 use tracing_subscriber::{layer::SubscriberExt, EnvFilter};
-use tracing_subscriber::registry::Registry;
 use tracing_bunyan_formatter::{BunyanFormattingLayer, JsonStorageLayer};
 
 
@@ -10,7 +9,7 @@ pub fn get_subscriber(name: String, env_filter: String) -> impl tracing::Subscri
        .unwrap_or_else(|_| EnvFilter::new(env_filter));
     let formatting_layer = BunyanFormattingLayer::new(name, std::io::stdout);
 
-    Registry::default()
+    tracing_subscriber::registry()
         .with(env_filter)
         .with(JsonStorageLayer)
         .with(formatting_layer)
